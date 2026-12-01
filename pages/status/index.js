@@ -52,11 +52,11 @@ function DatabaseStatus() {
         </div>
       </>
     );
-    return (
-      <>
-        <h2>Banco de dados</h2>
-        <div>{databaseStatusInformation}</div>
-      </>
-    );
   }
+  return (
+    <>
+      <h2>Banco de dados</h2>
+      <div>{databaseStatusInformation}</div>
+    </>
+  );
 }
