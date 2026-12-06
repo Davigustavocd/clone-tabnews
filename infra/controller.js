@@ -1,10 +1,8 @@
-import { InternalServerError, MethodNotAllowedError } from "infra/erros.js";
+import { InternalServerError, MethodNotAllowedError } from "infra/errors";
 
 function onNoMatchHandler(request, response) {
   const publicErrorObject = new MethodNotAllowedError();
-  response
-    .status(publicErrorObject.statusCode)
-    .json(publicErrorObject.toJson());
+  response.status(publicErrorObject.statusCode).json(publicErrorObject);
 }
 
 function onErrorHandler(error, request, response) {
@@ -15,14 +13,14 @@ function onErrorHandler(error, request, response) {
 
   console.error(publicErrorObject);
 
-  response
-    .status(publicErrorObject.statusCode)
-    .json(publicErrorObject.toJson());
+  response.status(publicErrorObject.statusCode).json(publicErrorObject);
 }
+
 const controller = {
   errorHandlers: {
     onNoMatch: onNoMatchHandler,
     onError: onErrorHandler,
   },
 };
+
 export default controller;
